@@ -1,0 +1,35 @@
+---
+
+- name: Build inventory
+  hosts: localhost
+  become: false
+  gather_facts: false
+  vars:
+    example_hosts: "{{ workflow_hosts | default('') }}"
+    example_target: "{{ workflow_target | default('') }}"
+  vars_files:
+    - vars/example.yml
+
+  tasks:
+    - name: Check inputs
+      ansible.builtin.assert:
+        that:
+          - example_hosts | length > 0
+          - example_target in example_servers
+        fail_msg: "Required: example_hosts, example_target (prod|test)"
+        quiet: true
+
+    - name: Add target hosts
+      ansible.builtin.add_host:
+        name: "{{ item }}"
+        groups: targets
+        example_role_server: "{{ example_servers[example_target] }}"
+      loop: "{{ example_hosts | regex_replace('[ ,]+', ',') | split(',') | reject('equalto', '') | unique }}"
+
+
+- name: Configure the example service
+  hosts: targets
+  become: true
+  gather_facts: true
+  roles:
+    - example_role

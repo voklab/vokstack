@@ -1,0 +1,5 @@
+---
+
+example_servers:
+  prod: p-example-01.example.invalid
+  test: t-example-01.example.invalid

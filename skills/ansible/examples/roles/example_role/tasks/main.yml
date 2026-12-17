@@ -1,0 +1,38 @@
+---
+
+- name: Check inputs
+  ansible.builtin.assert:
+    that:
+      - example_role_server | length > 0
+    fail_msg: "Required: example_role_server"
+    quiet: true
+
+- name: Install packages
+  ansible.builtin.dnf:
+    name: "{{ example_role_packages }}"
+    state: present
+
+- name: Configure settings
+  ansible.builtin.lineinfile:
+    path: "{{ example_role_cfg }}"
+    regexp: "^{{ item.key }}="
+    line: "{{ item.key }}={{ item.value }}"
+    state: present
+  loop: "{{ example_role_settings }}"
+  loop_control:
+    label: "{{ item.key }}"
+  notify: Restart example
+
+- name: Enable service
+  ansible.builtin.service:
+    name: "{{ example_role_service }}"
+    state: started
+    enabled: true
+
+- name: Apply pending restart
+  ansible.builtin.meta: flush_handlers
+
+- name: Verify service answers
+  ansible.builtin.command: "{{ example_role_verify_bin }} status"
+  changed_when: false
+  when: not ansible_check_mode

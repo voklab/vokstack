@@ -1,0 +1,35 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/settings.json",
+  "permissions": {
+    "deny": [
+      "command(git add -A)",
+      "command(git add --all)",
+      "command(git add .)",
+      "command(git add -u)",
+      "command(git commit -a)",
+      "command(git commit -am)"
+    ],
+    "ask": [
+      "command(sudo)",
+      "command(git push)",
+      "command(git reset --hard)",
+      "command(git clean)",
+      "command(rm -rf)",
+      "command(rm -fr)",
+      "command(terraform apply)",
+      "command(terraform destroy)",
+      "command(kubectl apply)",
+      "command(kubectl delete)",
+      "command(kubectl patch)",
+      "command(kubectl edit)",
+      "command(helm upgrade)",
+      "command(helm uninstall)",
+      "command(scp)",
+      "command(rsync)",
+      "command(npm publish)",
+      "command(gh release create)",
+      "command(gh pr merge)"
+    ],
+    "allow": []
+  }
+}

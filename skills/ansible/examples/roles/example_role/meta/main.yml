@@ -1,0 +1,17 @@
+---
+
+galaxy_info:
+  role_name: example_role
+  author: vok
+  description: Configure the example service
+  license: MIT
+  min_ansible_version: "2.11"
+  platforms:
+    - name: EL
+      versions:
+        - "8"
+        - "9"
+  galaxy_tags:
+    - example
+
+dependencies: []

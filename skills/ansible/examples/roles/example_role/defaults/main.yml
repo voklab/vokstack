@@ -1,0 +1,15 @@
+---
+
+example_role_cfg: /etc/example/example.conf
+example_role_service: example
+example_role_verify_bin: /usr/bin/example-ctl
+example_role_server: ""
+
+example_role_packages:
+  - example
+
+example_role_settings:
+  - key: server
+    value: "{{ example_role_server }}"
+  - key: enabled
+    value: "1"

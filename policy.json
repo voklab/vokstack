@@ -1,0 +1,62 @@
+{
+  "commands": {
+    "deny": [
+      { "cmd": "git add -A", "match": "prefix" },
+      { "cmd": "git add --all", "match": "prefix" },
+      { "cmd": "git add .", "match": "exact" },
+      { "cmd": "git add -u", "match": "prefix" },
+      { "cmd": "git commit -a", "match": "prefix", "aliases": ["git commit -am"] }
+    ],
+    "ask": [
+      { "cmd": "sudo", "match": "word" },
+      { "cmd": "git push", "match": "word", "bare": true },
+      { "cmd": "git reset --hard", "match": "prefix" },
+      { "cmd": "git clean", "match": "word" },
+      { "cmd": "rm -rf", "match": "word" },
+      { "cmd": "rm -fr", "match": "word" },
+      { "cmd": "terraform apply", "match": "prefix" },
+      { "cmd": "terraform destroy", "match": "prefix" },
+      { "cmd": "kubectl apply", "match": "word" },
+      { "cmd": "kubectl delete", "match": "word" },
+      { "cmd": "kubectl patch", "match": "word" },
+      { "cmd": "kubectl edit", "match": "word" },
+      { "cmd": "helm upgrade", "match": "word" },
+      { "cmd": "helm uninstall", "match": "word" },
+      { "cmd": "scp", "match": "word" },
+      { "cmd": "rsync", "match": "word" },
+      { "cmd": "npm publish", "match": "prefix" },
+      { "cmd": "gh release create", "match": "word" },
+      { "cmd": "gh pr merge", "match": "word", "bare": true }
+    ]
+  },
+  "read": {
+    "deny": [
+      "~/.ssh/**",
+      "~/.gnupg/**",
+      "~/.aws/credentials",
+      "~/.kube/config",
+      "~/.netrc",
+      "~/.npmrc",
+      "~/.pypirc",
+      "~/.docker/config.json",
+      "~/.config/gh/hosts.yml",
+      "~/.config/gcloud/**",
+      "**/.env",
+      "**/.env.local",
+      "**/.env.*.local",
+      "**/.env.production",
+      "**/*.keytab",
+      "**/id_rsa",
+      "**/id_ecdsa",
+      "**/id_ed25519"
+    ],
+    "ask": [
+      "**/*.pem",
+      "**/*.key",
+      "**/vault*",
+      "**/.vault_pass*",
+      "**/*.tfstate*",
+      "**/.env.*"
+    ]
+  }
+}

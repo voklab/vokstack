@@ -1,0 +1,6 @@
+---
+
+- name: Restart example
+  ansible.builtin.service:
+    name: "{{ example_role_service }}"
+    state: restarted
