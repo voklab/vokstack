@@ -55,6 +55,7 @@ the task it guards.
   environment:
     DB_PASSWORD: "{{ example_role_db_password }}"
   no_log: true
+  diff: false
   changed_when: true
 ```
 

@@ -1,12 +1,12 @@
 ---
 name: ops-writing
-description: Load automatically when writing operational documents (runbooks, procedures, incident reviews, timelines, root-cause write-ups, or blameless postmortems) from a plan, diff, notes, or sanitized log excerpts.
+description: Draft full runbooks, incident reviews and postmortems. Skip short checklists, command snippets and status updates.
 ---
 
 # Ops writing
 
 Short, low-format Markdown: headings, bullets, code blocks. Plain words, one idea per
-sentence. Skip a section that would be empty.
+sentence. Use only the relevant template and omit empty sections. Follow the requested format.
 
 ## Safety
 
@@ -22,7 +22,10 @@ sentence. Skip a section that would be empty.
 - Blameless and neutral. Roles, not names.
 - Commands are exact, copy-paste ready, with placeholders for hosts, groups, paths, change IDs.
 - Call out approval gates. Never suggest disabling a security control as a shortcut.
-- A change procedure goes: check, dry run on one target, review, approved apply, verify.
+- Writing a procedure authorizes no execution. Include prerequisites, one approved target,
+  review, approved apply, verification, stop conditions and rollback where relevant.
+- Separate proposed commands from completed actions. Tie material claims to supplied
+  records or observed results. Use only real source identifiers when citing evidence.
 
 ## Runbook
 

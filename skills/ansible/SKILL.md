@@ -1,6 +1,6 @@
 ---
 name: ansible
-description: Load automatically when writing, editing, reviewing, or running Ansible (roles, playbooks, Jinja templates, AAP/AWX job content) and the RHEL-family hosts it manages. Applies the global principles in Ansible, plus layout, task rules, safety gates, and the validation chain.
+description: Write, review or troubleshoot Ansible roles, playbooks and AAP/AWX jobs. Skip standalone host administration.
 ---
 
 # Ansible
@@ -15,7 +15,8 @@ The repo wins: match an existing file's conventions exactly (indentation, module
 - **Guard at the edge.** `when`, `changed_when`, and `failed_when` on the task itself. `assert` is for operator inputs at the top of the play or role, not before every step.
 - **One pass.** An inline filter chain stays while it reads in one pass. Past that, one `set_fact` with a name that says what the value is.
 
-Code for each: `references/patterns.md`. A full playbook and role to copy: `examples/`.
+Use `references/patterns.md` only for a specific module pattern or the relevant
+file in `examples/` when scaffolding a role.
 
 ## Layout
 
@@ -58,16 +59,18 @@ These get a precheck, a backup, a validation step, a rollback note, and an expli
 
 ## Validation before done
 
-1. `ansible-playbook --syntax-check`
-2. `ansible-lint`, with 0 failures and 0 warnings
-3. `--check --diff` on one test host
-4. The same on every other runtime the repo supports
-
-Check a module option with `ansible-doc <module>` on the runtime that will run it. Report recap lines as they were printed.
+- Respect plan-only and no-run instructions. Drafting a playbook grants no execution rights.
+- Use applicable local checks (`ansible-playbook --syntax-check`, `ansible-lint`). Verify unfamiliar module options
+  with `ansible-doc <module>` on the intended runtime.
+- Ask with the exact command before sudo or remote operations, including check mode.
+  Review tasks that run even under `--check`. Use `--diff` only for non-sensitive output.
+- With approval, start on one scoped target, review predicted changes, then apply
+  only as authorized. Verify actual state and idempotence before expanding.
+  Report observed results and any untested hosts or runtimes separately.
 
 ## Debugging
 
-- Read the error literally: the exact message, line, and variable identify one cause.
+- Trace the exact message, line and variable to the failing task.
 - An injected empty value beats a mapped default. Look for empty strings from surveys or extra vars before blaming the mapping.
 - A rename is a graph, not a find-and-replace: list every producer and consumer (surveys, defaults, templates, docs) and change them in one pass.
-- If it worked before your change, your change broke it. Find that first.
+- Inspect your diff first, then check for changes in inputs and runtime.

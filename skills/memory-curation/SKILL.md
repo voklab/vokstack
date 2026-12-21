@@ -1,6 +1,6 @@
 ---
 name: memory-curation
-description: Load automatically whenever a recalled memory drives an action or answer, when asked to remember something, when reflecting on completed work, when reviewing or pruning memory files, or when a user correction looks like a durable rule to promote.
+description: Save requested durable preferences, verify recalled facts or audit stored memories. Skip routine task wrap-up.
 ---
 
 # Memory curation
@@ -47,11 +47,11 @@ incident-sensitive details, one-off details, anything derivable from the repo.
 
 ## Review (consolidate)
 
-1. Read the memory index and every file.
+1. Read the index and in-scope memory entries. Do not open secret files.
 2. Verify each checkable claim live. Find repeats, contradictions, stale facts, and index lines
    that no longer match their file.
 3. Fix what is wrong, delete what is dead, merge what repeats.
-4. Promote a fact that applies everywhere into the global rules; delete the memory file after.
+4. Propose global rules for approval. Retire the source entry only after an approved promotion.
 5. List what could not be verified and ask me about each one.
 
 Changes to the global rules, skills, hooks, or approval gates are proposed as a diff and wait for

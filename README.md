@@ -96,17 +96,18 @@ section straight from [AGENTS.md](AGENTS.md) into your own global instructions f
 
 ## Skills
 
-Skills run automatically in the background as workflow boundaries whenever a task matches
-them; you do not need to memorize or invoke them by hand. If you want to call one
+The global rules direct agents to the most relevant skill for non-trivial work.
+With skills alone, automatic selection depends on the harness and model. Each skill
+works on its own, with optional references for specific questions. To call one
 explicitly, use `/<skill>` in Claude Code, Cursor, OpenCode, and Antigravity, `$<skill>`
 in Codex CLI, or `/skill:<skill>` in Pi.
 
 - **`/code-change`** scopes work before editing, blocks overbuilding, and pushes loose lifecycle flags into explicit states.
-- **`/codebase-navigation`** locates ownership paths without reading the whole repo, debugs from a repro loop, and audits implicit state machines.
-- **`/testing-strategy`** picks tests by risk (including state transitions), enforces fail-first bug fixes, and treats flaky tests as defects.
+- **`/codebase-navigation`** locates ownership paths without reading the whole repo, traces failures using available evidence, and audits implicit state machines.
+- **`/testing-strategy`** picks tests by risk (including state transitions), confirms regressions when safe, and treats flaky tests as defects.
 - **`/ops-writing`** writes sanitized runbooks, incident reviews, and blameless postmortems.
-- **`/ansible`** applies idempotent role, playbook, and RHEL host conventions with full validation steps.
-- **`/memory-curation`** verifies recalled memories against live state, fixes stale entries, and promotes durable rules.
+- **`/ansible`** covers idempotent roles, playbooks and scoped validation on approved targets.
+- **`/memory-curation`** verifies recalled memories against live state, fixes stale entries, and proposes durable rules for approval.
 
 ## The ten principles
 

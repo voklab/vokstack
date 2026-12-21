@@ -1,6 +1,6 @@
 # What not to test
 
-Not testing something is a decision. Make it explicitly and write it down; the list is reviewable scope, not a shrug.
+Call out material gaps and requested exclusions in the report.
 
 ## The standing list
 

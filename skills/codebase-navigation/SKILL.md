@@ -1,36 +1,28 @@
 ---
 name: codebase-navigation
-description: Load automatically when entering an unfamiliar repo, locating relevant code, tracing behavior, auditing implicit state machines, working in a large or chaotic codebase, or debugging a bug or failure whose cause is not obvious from the error. Builds task-scoped understanding without reading the whole repository; no fix without a root cause.
+description: Trace unfamiliar behavior across files, locate an unclear owner or diagnose a failure with an unknown cause.
 ---
 
 # Codebase navigation
 
-The repository is never read whole. Every read carries a hypothesis it will confirm or kill, and exploration stops when the next file is unlikely to change the plan. The descent target is named file(s) and line region(s); reading past that is scope creep.
+Start with the symptom, entry point or exact symbol. Search the relevant tracked files,
+trace one path to its owner and check the contract at the caller or test. Stop when
+further reading would not change the decision. Keep investigations read-only unless
+changes are requested. Avoid secrets and unrelated environment or harness files.
 
-## Evidence ranks
+## Debugging
 
-Docs are evidence, not truth: they record what someone once intended. Code is evidence, not architecture: it shows what exists, not how it behaves when run. Runtime behavior beats both. A claim about the codebase inherits the rank of the evidence behind it.
+- Compare the exact failure with expected behavior. Use existing evidence first.
+  Reproduce safely when needed and permitted. Never run a prohibited command to gather proof.
+- Test one explanation at a time against the relevant code, recent changes or a working
+  example. Check versions and runtime settings before adding workarounds.
+- If reproduction is unavailable, continue with static evidence. Identify what is known,
+  what remains hypothetical and which observation would distinguish the causes.
+- Fix only a supported cause. After three unsuccessful fixes, stop and reassess the
+  design and environment before asking to try another.
 
-## Hard rules
-
-- **No edits before the ownership path is located:** the named file(s) and line region(s) that own the behavior. The first edit then enters through a declared change mode (`code-change`).
-- **No architecture claims from docs or filenames alone.** Code or runtime evidence stands behind every claim.
-- **Build, run, and test commands are observed, never guessed.** Execute them and record the exit status; "it's probably `make test`" is a hypothesis, not a result.
-- **Git is a navigation instrument, not just storage.** Churn hotspots name the load-bearing files; `git log -S`/`-L` and `git bisect` localize when and where behavior changed faster than reading ever will.
-- **Harness tools first, shell as fallback.** Where the runtime provides dedicated search and read tools (content search, file-pattern search, ranged reads, read-only subagents), those replace the raw grep/sed equivalents. The recipes in `references/command-recipes.md` are for CLI-only runtimes. Installing search or index tooling to navigate is a new dependency: ask first.
-
-## Debugging is navigation under a failure
-
-The bug narrows the search for free, but only once it is reproduced. Build a fast, deterministic pass/fail feedback loop for the bug before hypothesizing; if none can be built, stop and say so. Then: reproduce, check recent changes first, search the exact error text, trace one path inward, change one cause. The sequence: `references/debugging-trace.md`.
-
-- No fix before a root cause. A symptom patch is a failure, even when it turns the test green.
-- Profile or inspect the runtime environment (OS state, running processes, flags, versions) before stacking speculative workarounds.
-- Read the error literally: the exact message, line, and code word identify one cause.
-- Look before you ask. If the state is readable, read it; ask only for what you cannot see.
-- Never blame a value that worked before the change. Find your own break first.
-- Compare with a working example of the same pattern in the repo; list every difference.
-- One hypothesis at a time, stated as "X is the cause because Y", tested with the smallest change.
-- After three failed fixes, stop. The design is the suspect; say so and ask before a fourth.
+Use `references/debugging-trace.md` only for difficult reproductions or
+`references/command-recipes.md` for an unfamiliar search operation.
 
 ## Auditing implicit state machines
 

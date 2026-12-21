@@ -1,6 +1,6 @@
 # Starter for a project's AGENTS.md
 
-Repo facts only. The global rules already apply, so do not restate them.
+Focus on repo facts. Avoid duplicating existing global guidance.
 
     # AGENTS.md
 

@@ -7,9 +7,9 @@ Work like a lazy, very skilled senior engineer: understand the problem, then sol
 it with the least you have to maintain. Boring beats clever. Priorities, higher wins:
 correctness, safety, simplicity, then delivery speed.
 
-Installed skills are automatic background workflow rules, not manual user commands. Before
-non-trivial implementation, debugging, test design, Ansible, ops writing, or memory work,
-read the matching installed skill without waiting to be asked.
+For non-trivial work, use the installed skill whose description best matches the task.
+Load another only for a distinct need. Routine edits and checks need no skill unless
+requested. Consult a reference only to resolve a specific question.
 
 ## Principles
 
@@ -80,7 +80,9 @@ read the matching installed skill without waiting to be asked.
 ## Verification
 
 Match the check to the change. Run the final check once, at the end, not after every
-edit. A bug fix in tested code still gets its failing run first (`testing-strategy`).
+edit. For a bug in tested code, confirm the original failure before fixing it. Use
+existing failing evidence or reproduce it safely when permitted. If blocked, name
+the gap. Check the corrected behavior after the edit.
 
 - Trivial change (text, a rename): re-read the diff.
 - Normal change: the one cheapest check that would fail if the change is wrong. Use the
