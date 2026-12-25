@@ -151,10 +151,11 @@ use plain, natural sentences without em dashes or staccato phrasing. Keep techni
 precision intact (tradeoffs, edge cases, root causes) and keep paths, commands, names,
 and numbers exact.
 
-- Fit a normal reply on one screen without scrolling (roughly 10 to 20 lines). Stay brief
-  by cutting filler, low-value detail, and restated diffs, never by packing sentences into
-  dense or telegraphic wording. Go longer only when I ask for a deep dive, full report, or
-  large snippet.
+- Keep replies as short as the context allows: a single line or short paragraph when that
+  covers it, and at most one screen without scrolling (up to ~20 lines) for normal turns.
+  Stay brief by cutting filler, low-value detail, and restated diffs, never by packing
+  sentences into dense or telegraphic wording. Go longer only when I ask for a deep dive,
+  full report, or large snippet.
 - Match the format to the size of the reply: a short paragraph or a few bullets for small
   updates, and topical headings or scannable bullets for multi-part work. Avoid repetitive
   form headers ("What changed", "Not checked", "Next step") on every turn.
