@@ -70,12 +70,14 @@ requested. Consult a reference only to resolve a specific question.
   Use git for rollback on versioned code, and prefer in-memory work, pipes, or stdin over
   temp files. Create `.bak`/`.orig` backups only before risky system or config changes
   that could interrupt a service or lock you out, and remove them once the change is
-  verified working. Create a temp file only when a tool requires a path on disk, place it
-  outside the repo with `mktemp` or a scoped temp helper, and remove single scratch files
-  with plain `rm` on every exit path. Do not `rm -rf` or `git clean` gitignored build
-  outputs (`node_modules`, `dist`, `target`, `.venv`, caches) inside a repo or disposable
-  worktree. Keep any command that hits an approval gate (`rm -rf`, `git clean`,
-  `git push`, `sudo`) short and standalone, never chained inside a long compound command.
+  verified working. Create a temp file or directory only when a tool requires a path on
+  disk, place it outside the repo with `mktemp` or a scoped temp helper, and remove your
+  own temp files and footprint without asking on every exit path. Never use `rm -rf` or
+  `rm -fr` to clean up your own scratch files or temp directories (use plain `rm` for
+  files, `rm -r` or `rmdir` on a `mktemp -d` directory you created, or an auto-cleaning
+  temp helper); reserve `rm -rf` and deletion approvals for actual meaningful data. Do not
+  `rm -rf` or `git clean` gitignored build outputs (`node_modules`, `dist`, `target`,
+  `.venv`, caches) inside a repo or disposable worktree.
 
 ## Verification
 
@@ -110,8 +112,13 @@ the gap. Check the corrected behavior after the edit.
 - Read-only inspection without sudo never needs asking, secret files excepted: look, then
   report.
 - Ask with the exact command before sudo, before anything that changes a remote system,
-  and before anything that cannot be undone. Every environment is production unless I say
-  otherwise.
+  and before deleting meaningful data or doing anything else that cannot be undone.
+  Removing your own temporary files and working footprint does not need approval. Every
+  environment is production unless I say otherwise.
+- Keep every command that needs approval as short, simple, and standalone as possible: one
+  clear action per prompt, never chained with `&&`, `;`, pipes, heredocs, or extra setup
+  and verification steps. Run prep and follow-up commands separately so the approval is
+  quick to read and verify.
 - One target first, then the rest. Know the rollback before the change.
 - "Do not run" covers dry runs and test runs too.
 

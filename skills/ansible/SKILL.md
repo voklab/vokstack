@@ -62,7 +62,8 @@ These get a precheck, a backup, a validation step, a rollback note, and an expli
 - Respect plan-only and no-run instructions. Drafting a playbook grants no execution rights.
 - Use applicable local checks (`ansible-playbook --syntax-check`, `ansible-lint`). Verify unfamiliar module options
   with `ansible-doc <module>` on the intended runtime.
-- Ask with the exact command before sudo or remote operations, including check mode.
+- Ask with one short, simple, standalone command before sudo or remote operations,
+  including check mode (never chain unrelated setup or checks into the approval).
   Review tasks that run even under `--check`. Use `--diff` only for non-sensitive output.
 - With approval, start on one scoped target, review predicted changes, then apply
   only as authorized. Verify actual state and idempotence before expanding.

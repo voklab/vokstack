@@ -19,7 +19,9 @@ Stay within the requested scope and reserve time for a final check and report.
   fault injection. Verify external signatures and units against installed docs or headers.
 - Exercise affected user-facing surfaces when permitted. Syntax checks alone cannot
   establish runtime behavior. Respect plan-only and no-run requests, including dry runs.
-  Get approval before sudo, remote changes or irreversible operations.
+  Get approval before sudo, remote changes or irreversible operations on real data, using
+  one short, standalone command per approval. Clean up your own test temp files and
+  footprint without asking and without `rm -rf`.
 
 Keep setup and recovery checks separate from expected failures. Preserve exit status.
 Report what each result shows, distinguishing reproduction, pass, failure, setup error

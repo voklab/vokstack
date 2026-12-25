@@ -12,10 +12,13 @@ from restructuring. Use existing code, native features or the standard library f
 - For a tested bug, confirm the failure before editing when safe and permitted.
   Cover the failing case. For an extension, preserve existing callers.
 - For a refactor, compare the same observable behavior before and after, including errors.
-- Get approval for new dependencies, public interface changes, rewrites and unrequested deletions.
-  Agree on compatibility, verification, rollback and eventual removal before a replacement.
-- Keep plans and reviews read-only. Ask with the exact command before sudo, remote changes
-  or irreversible actions. Never expose secrets or bypass security controls.
+- Get approval for new dependencies, public interface changes, rewrites and unrequested
+  deletions of meaningful data. Agree on compatibility, verification, rollback and eventual
+  removal before a replacement.
+- Keep plans and reviews read-only. Ask before sudo, remote changes, or irreversible
+  actions on real data; clean up your own temp files and footprint without asking and
+  without `rm -rf`. Keep any command that needs approval short, simple, and standalone
+  (one action, no chained setup or cleanup). Never expose secrets or bypass security controls.
 
 ## Make state explicit
 
